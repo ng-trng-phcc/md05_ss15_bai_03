@@ -1,0 +1,113 @@
+rule_files:
+- ../alert_rules.yml
+evaluation_interval: 15s
+tests:
+- name: low moderate and strict 85 percent boundary do not fire
+  interval: 15s
+  input_series:
+  - series: node_cpu_seconds_total{instance="low",cpu="0",mode="idle"}
+    values: 0+13.5x100
+  - series: node_cpu_seconds_total{instance="moderate",cpu="0",mode="idle"}
+    values: 0+7.5x100
+  - series: node_cpu_seconds_total{instance="boundary",cpu="0",mode="idle"}
+    values: 0+2.25x100
+  alert_rule_test:
+  - eval_time: 6m
+    alertname: HighCPUUsage
+    exp_alerts: []
+  - eval_time: 10m
+    alertname: HighCPUUsage
+    exp_alerts: []
+- name: sustained high and instance isolation
+  interval: 15s
+  input_series:
+  - series: node_cpu_seconds_total{instance="hot",cpu="0",mode="idle"}
+    values: 0+0.75x100
+  - series: node_cpu_seconds_total{instance="cool",cpu="0",mode="idle"}
+    values: 0+7.5x100
+  alert_rule_test:
+  - eval_time: 5m
+    alertname: HighCPUUsage
+    exp_alerts: []
+  - eval_time: 5m15s
+    alertname: HighCPUUsage
+    exp_alerts:
+    - exp_labels:
+        instance: hot
+        severity: warning
+      exp_annotations:
+        summary: High CPU usage detected
+  - eval_time: 10m
+    alertname: HighCPUUsage
+    exp_alerts:
+    - exp_labels:
+        instance: hot
+        severity: warning
+      exp_annotations:
+        summary: High CPU usage detected
+- name: multi-core average remains moderate
+  interval: 15s
+  input_series:
+  - series: node_cpu_seconds_total{instance="multi",cpu="0",mode="idle"}
+    values: 0+1.5x100
+  - series: node_cpu_seconds_total{instance="multi",cpu="1",mode="idle"}
+    values: 0+13.5x100
+  alert_rule_test:
+  - eval_time: 10m
+    alertname: HighCPUUsage
+    exp_alerts: []
+- name: temporary spike, pending reset, second sustained period and recovery
+  interval: 15s
+  input_series:
+  - series: node_cpu_seconds_total{instance="spike",cpu="0",mode="idle"}
+    values: 0.0 13.5 27.0 40.5 54.0 54.75 55.5 56.25 57.0 57.75 58.5 59.25 60.0 60.75
+      61.5 62.25 63.0 76.5 90.0 103.5 117.0 130.5 144.0 157.5 171.0 171.75 172.5 173.25
+      174.0 174.75 175.5 176.25 177.0 177.75 178.5 179.25 180.0 180.75 181.5 182.25
+      183.0 183.75 184.5 185.25 186.0 186.75 187.5 188.25 189.0 189.75 190.5 191.25
+      192.0 205.5 219.0 232.5 246.0 259.5 273.0 286.5 300.0 313.5 327.0 340.5 354.0
+      367.5 381.0 394.5 408.0 421.5 435.0 448.5 462.0 475.5 489.0
+  alert_rule_test:
+  - eval_time: 4m
+    alertname: HighCPUUsage
+    exp_alerts: []
+  - eval_time: 6m
+    alertname: HighCPUUsage
+    exp_alerts: []
+  - eval_time: 11m30s
+    alertname: HighCPUUsage
+    exp_alerts: []
+  - eval_time: 11m45s
+    alertname: HighCPUUsage
+    exp_alerts:
+    - exp_labels:
+        instance: spike
+        severity: warning
+      exp_annotations:
+        summary: High CPU usage detected
+  - eval_time: 13m15s
+    alertname: HighCPUUsage
+    exp_alerts: []
+  - eval_time: 17m
+    alertname: HighCPUUsage
+    exp_alerts: []
+  promql_expr_test:
+  - expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[1m]))
+      * 100) > 85
+    eval_time: 2m
+    exp_samples:
+    - labels: '{instance="spike"}'
+      value: 95
+  - expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[1m]))
+      * 100) > 85
+    eval_time: 6m
+    exp_samples: []
+  - expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[1m]))
+      * 100) > 85
+    eval_time: 7m
+    exp_samples:
+    - labels: '{instance="spike"}'
+      value: 95
+  - expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[1m]))
+      * 100) > 85
+    eval_time: 13m15s
+    exp_samples: []

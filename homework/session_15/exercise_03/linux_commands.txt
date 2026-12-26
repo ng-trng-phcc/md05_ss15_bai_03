@@ -1,0 +1,18 @@
+Preflight on workstation: inspected /etc/os-release, Docker version/Compose, images, containers, memory, disk, ports and GitHub destination; used existing rootless DOCKER_HOST=unix:///run/user/1000/docker.sock.
+Inspected committed SS15 exercise 01 and 02 and SS13 exercise 03 using git status/log and rg. Did not modify their resources.
+Created isolated Compose project rikkei-ss15-bai03, synthetic cumulative CPU counter exporter, separate volume and loopback Prometheus port.
+docker compose -p rikkei-ss15-bai03 config -q
+docker compose -p rikkei-ss15-bai03 up -d
+docker exec rikkei-ss15-bai03-prometheus promtool --version
+docker exec rikkei-ss15-bai03-prometheus promtool check config /etc/prometheus/prometheus.yml
+Queried actual /api/v1/alerts and /api/v1/query for the original rule at synthetic 50% CPU. Replaced the lab active rule with the corrected rule; promtool check rules passed; POSTed /-/reload and compared container ID and start time.
+Ran ./scripts/verify-alert-rules.sh, which executes actual promtool syntax checks and three test fixtures. An initial run against the still-active baseline rule failed corrected expectations as expected; the tests passed after installing the corrected rule. An exact multicore assertion was adjusted to the observed IEEE-754 representation 50.00000000000001; the strict 85 boundary remains an independent exact assertion.
+Ran python3 scripts/verify-runtime-alerting.py for the controlled normal, pending spike and recovery sequence. It uses actual API responses and resets the exporter to 50% in a finally block.
+
+After runtime observation, saved rules and targets API responses, verified pending-to-inactive transition, reran promtool and validated final config in a temporary --network none promtool container. The user selected 14 real terminal regions using scripts/capture-terminal-evidence.sh and grim/slurp. SHA-256 checksums were generated and verified.
+docker compose -p rikkei-ss15-bai03 stop
+docker compose -p rikkei-ss15-bai03 ps -a
+
+git init -b main
+git config --local user.name <requested identity>
+git config --local user.email <requested email>

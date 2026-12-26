@@ -1,0 +1,369 @@
+{
+  "transitions": [
+    {
+      "timestamp_unix": 1798312115.264678,
+      "states": [],
+      "cpu_percent": [
+        50.000248415555546
+      ],
+      "alerts": {
+        "status": "success",
+        "data": {
+          "alerts": []
+        }
+      }
+    },
+    {
+      "timestamp_unix": 1798312115.4535635,
+      "states": [],
+      "cpu_percent": [
+        50.000248415555546
+      ],
+      "alerts": {
+        "status": "success",
+        "data": {
+          "alerts": []
+        }
+      }
+    },
+    {
+      "timestamp_unix": 1798312120.4910238,
+      "states": [],
+      "cpu_percent": [
+        50.000248415555546
+      ],
+      "alerts": {
+        "status": "success",
+        "data": {
+          "alerts": []
+        }
+      }
+    },
+    {
+      "timestamp_unix": 1798312125.493659,
+      "states": [],
+      "cpu_percent": [
+        55.12514370566664
+      ],
+      "alerts": {
+        "status": "success",
+        "data": {
+          "alerts": []
+        }
+      }
+    },
+    {
+      "timestamp_unix": 1798312130.496535,
+      "states": [],
+      "cpu_percent": [
+        55.12514370566664
+      ],
+      "alerts": {
+        "status": "success",
+        "data": {
+          "alerts": []
+        }
+      }
+    },
+    {
+      "timestamp_unix": 1798312135.4992778,
+      "states": [],
+      "cpu_percent": [
+        55.12514370566664
+      ],
+      "alerts": {
+        "status": "success",
+        "data": {
+          "alerts": []
+        }
+      }
+    },
+    {
+      "timestamp_unix": 1798312140.5018754,
+      "states": [],
+      "cpu_percent": [
+        70.12523501388885
+      ],
+      "alerts": {
+        "status": "success",
+        "data": {
+          "alerts": []
+        }
+      }
+    },
+    {
+      "timestamp_unix": 1798312145.5047615,
+      "states": [],
+      "cpu_percent": [
+        70.12523501388885
+      ],
+      "alerts": {
+        "status": "success",
+        "data": {
+          "alerts": []
+        }
+      }
+    },
+    {
+      "timestamp_unix": 1798312150.5074258,
+      "states": [],
+      "cpu_percent": [
+        70.12523501388885
+      ],
+      "alerts": {
+        "status": "success",
+        "data": {
+          "alerts": []
+        }
+      }
+    },
+    {
+      "timestamp_unix": 1798312155.5105233,
+      "states": [],
+      "cpu_percent": [
+        85.1246158952222
+      ],
+      "alerts": {
+        "status": "success",
+        "data": {
+          "alerts": []
+        }
+      }
+    },
+    {
+      "timestamp_unix": 1798312160.5130591,
+      "states": [
+        "pending"
+      ],
+      "cpu_percent": [
+        85.1246158952222
+      ],
+      "alerts": {
+        "status": "success",
+        "data": {
+          "alerts": [
+            {
+              "labels": {
+                "alertname": "HighCPUUsage",
+                "instance": "cpu-exporter:9100",
+                "severity": "warning"
+              },
+              "annotations": {
+                "summary": "High CPU usage detected"
+              },
+              "state": "pending",
+              "activeAt": "2026-12-26T19:09:17.265043903Z",
+              "value": "8.51246158952222e+01"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "timestamp_unix": 1798312160.6504378,
+      "states": [
+        "pending"
+      ],
+      "cpu_percent": [
+        85.1246158952222
+      ],
+      "alerts": {
+        "status": "success",
+        "data": {
+          "alerts": [
+            {
+              "labels": {
+                "alertname": "HighCPUUsage",
+                "instance": "cpu-exporter:9100",
+                "severity": "warning"
+              },
+              "annotations": {
+                "summary": "High CPU usage detected"
+              },
+              "state": "pending",
+              "activeAt": "2026-12-26T19:09:17.265043903Z",
+              "value": "8.51246158952222e+01"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "timestamp_unix": 1798312165.6536849,
+      "states": [
+        "pending"
+      ],
+      "cpu_percent": [
+        90.10320258299998
+      ],
+      "alerts": {
+        "status": "success",
+        "data": {
+          "alerts": [
+            {
+              "labels": {
+                "alertname": "HighCPUUsage",
+                "instance": "cpu-exporter:9100",
+                "severity": "warning"
+              },
+              "annotations": {
+                "summary": "High CPU usage detected"
+              },
+              "state": "pending",
+              "activeAt": "2026-12-26T19:09:17.265043903Z",
+              "value": "8.51246158952222e+01"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "timestamp_unix": 1798312170.6565003,
+      "states": [
+        "pending"
+      ],
+      "cpu_percent": [
+        90.10320258299998
+      ],
+      "alerts": {
+        "status": "success",
+        "data": {
+          "alerts": [
+            {
+              "labels": {
+                "alertname": "HighCPUUsage",
+                "instance": "cpu-exporter:9100",
+                "severity": "warning"
+              },
+              "annotations": {
+                "summary": "High CPU usage detected"
+              },
+              "state": "pending",
+              "activeAt": "2026-12-26T19:09:17.265043903Z",
+              "value": "8.51246158952222e+01"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "timestamp_unix": 1798312175.6592543,
+      "states": [
+        "pending"
+      ],
+      "cpu_percent": [
+        90.10320258299998
+      ],
+      "alerts": {
+        "status": "success",
+        "data": {
+          "alerts": [
+            {
+              "labels": {
+                "alertname": "HighCPUUsage",
+                "instance": "cpu-exporter:9100",
+                "severity": "warning"
+              },
+              "annotations": {
+                "summary": "High CPU usage detected"
+              },
+              "state": "pending",
+              "activeAt": "2026-12-26T19:09:17.265043903Z",
+              "value": "9.010320258299998e+01"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "timestamp_unix": 1798312180.6619453,
+      "states": [
+        "pending"
+      ],
+      "cpu_percent": [
+        75.10282119366666
+      ],
+      "alerts": {
+        "status": "success",
+        "data": {
+          "alerts": [
+            {
+              "labels": {
+                "alertname": "HighCPUUsage",
+                "instance": "cpu-exporter:9100",
+                "severity": "warning"
+              },
+              "annotations": {
+                "summary": "High CPU usage detected"
+              },
+              "state": "pending",
+              "activeAt": "2026-12-26T19:09:17.265043903Z",
+              "value": "9.010320258299998e+01"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "timestamp_unix": 1798312185.6647584,
+      "states": [
+        "pending"
+      ],
+      "cpu_percent": [
+        75.10282119366666
+      ],
+      "alerts": {
+        "status": "success",
+        "data": {
+          "alerts": [
+            {
+              "labels": {
+                "alertname": "HighCPUUsage",
+                "instance": "cpu-exporter:9100",
+                "severity": "warning"
+              },
+              "annotations": {
+                "summary": "High CPU usage detected"
+              },
+              "state": "pending",
+              "activeAt": "2026-12-26T19:09:17.265043903Z",
+              "value": "9.010320258299998e+01"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "timestamp_unix": 1798312190.6679776,
+      "states": [],
+      "cpu_percent": [
+        75.10282119366666
+      ],
+      "alerts": {
+        "status": "success",
+        "data": {
+          "alerts": []
+        }
+      }
+    }
+  ],
+  "rule": {
+    "state": "inactive",
+    "name": "HighCPUUsage",
+    "query": "100 - (avg by (instance) (rate(node_cpu_seconds_total{mode=\"idle\"}[1m])) * 100) > 85",
+    "duration": 300,
+    "keepFiringFor": 0,
+    "labels": {
+      "severity": "warning"
+    },
+    "annotations": {
+      "summary": "High CPU usage detected"
+    },
+    "alerts": [],
+    "health": "ok",
+    "evaluationTime": 0.000227266,
+    "lastEvaluation": "2026-12-26T19:08:32.266603922Z",
+    "type": "alerting"
+  },
+  "synthetic": true
+}

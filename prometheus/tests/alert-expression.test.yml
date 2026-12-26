@@ -1,0 +1,38 @@
+rule_files:
+- ../alert_rules.yml
+evaluation_interval: 15s
+tests:
+- name: exact boundary and strict comparator
+  interval: 15s
+  input_series:
+  - series: node_cpu_seconds_total{instance="boundary",cpu="0",mode="idle"}
+    values: 0+2.25x100
+  promql_expr_test:
+  - expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[1m]))
+      * 100)
+    eval_time: 2m
+    exp_samples:
+    - labels: '{instance="boundary"}'
+      value: 85
+  - expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[1m]))
+      * 100) > 85
+    eval_time: 2m
+    exp_samples: []
+- name: multi-core and instance aggregation
+  interval: 15s
+  input_series:
+  - series: node_cpu_seconds_total{instance="multi",cpu="0",mode="idle"}
+    values: 0+1.5x100
+  - series: node_cpu_seconds_total{instance="multi",cpu="1",mode="idle"}
+    values: 0+13.5x100
+  - series: node_cpu_seconds_total{instance="hot",cpu="0",mode="idle"}
+    values: 0+0.75x100
+  promql_expr_test:
+  - expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[1m]))
+      * 100)
+    eval_time: 2m
+    exp_samples:
+    - labels: '{instance="hot"}'
+      value: 95
+    - labels: '{instance="multi"}'
+      value: 50.00000000000001

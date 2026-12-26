@@ -1,0 +1,1 @@
+{"status":"success","data":{"alerts":[{"labels":{"alertname":"HighCPUUsage","instance":"cpu-exporter:9100","severity":"warning"},"annotations":{"summary":"High CPU usage detected"},"state":"firing","activeAt":"2026-12-26T19:06:47.265043903Z","value":"5.000678148333335e+01"}]}}

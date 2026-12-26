@@ -1,0 +1,22 @@
+services:
+  cpu-exporter:
+    image: node:22-alpine
+    container_name: rikkei-ss15-bai03-cpu-exporter
+    command: ["node", "/app/server.js"]
+    volumes:
+      - ./cpu-exporter:/app:ro
+    networks: [monitoring]
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    container_name: rikkei-ss15-bai03-prometheus
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus", "--web.enable-lifecycle"]
+    ports:
+      - "127.0.0.1:${PROMETHEUS_HOST_PORT:-19093}:9090"
+    volumes:
+      - ./prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    networks: [monitoring]
+networks:
+  monitoring: {}
+volumes:
+  prometheus-data: {}

@@ -1,0 +1,1 @@
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"instance":"cpu-exporter:9100"},"value":[1798312049.684,"50.00205712555556"]}]}}

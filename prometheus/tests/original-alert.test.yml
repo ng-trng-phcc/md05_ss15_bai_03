@@ -1,0 +1,78 @@
+rule_files:
+- ../baseline/alert_rules.yml
+evaluation_interval: 15s
+tests:
+- name: original moderate fires at scheduled evaluation
+  interval: 15s
+  input_series:
+  - series: node_cpu_seconds_total{instance="moderate",cpu="0",mode="idle"}
+    values: 0+7.5x100
+  alert_rule_test:
+  - eval_time: 15s
+    alertname: HighCPUUsage
+    exp_alerts: []
+  - eval_time: 30s
+    alertname: HighCPUUsage
+    exp_alerts:
+    - exp_labels:
+        instance: moderate
+        severity: warning
+      exp_annotations:
+        summary: High CPU usage detected
+  - eval_time: 6m
+    alertname: HighCPUUsage
+    exp_alerts:
+    - exp_labels:
+        instance: moderate
+        severity: warning
+      exp_annotations:
+        summary: High CPU usage detected
+- name: original low remains inactive
+  interval: 15s
+  input_series:
+  - series: node_cpu_seconds_total{instance="low",cpu="0",mode="idle"}
+    values: 0+13.5x100
+  alert_rule_test:
+  - eval_time: 6m
+    alertname: HighCPUUsage
+    exp_alerts: []
+- name: original boundary 85 and high 95 both fire
+  interval: 15s
+  input_series:
+  - series: node_cpu_seconds_total{instance="boundary",cpu="0",mode="idle"}
+    values: 0+2.25x100
+  - series: node_cpu_seconds_total{instance="high",cpu="0",mode="idle"}
+    values: 0+0.75x100
+  alert_rule_test:
+  - eval_time: 1m
+    alertname: HighCPUUsage
+    exp_alerts:
+    - exp_labels:
+        instance: boundary
+        severity: warning
+      exp_annotations:
+        summary: High CPU usage detected
+    - exp_labels:
+        instance: high
+        severity: warning
+      exp_annotations:
+        summary: High CPU usage detected
+- name: original brief high spike fires and clears
+  interval: 15s
+  input_series:
+  - series: node_cpu_seconds_total{instance="spike",cpu="0",mode="idle"}
+    values: 0.0 13.5 27.0 40.5 54.0 54.75 55.5 56.25 57.0 57.75 58.5 59.25 60.0 60.75
+      61.5 62.25 63.0 76.5 90.0 103.5 117.0 130.5 144.0 157.5 171.0 184.5 198.0 211.5
+      225.0 238.5 252.0
+  alert_rule_test:
+  - eval_time: 3m
+    alertname: HighCPUUsage
+    exp_alerts:
+    - exp_labels:
+        instance: spike
+        severity: warning
+      exp_annotations:
+        summary: High CPU usage detected
+  - eval_time: 5m
+    alertname: HighCPUUsage
+    exp_alerts: []

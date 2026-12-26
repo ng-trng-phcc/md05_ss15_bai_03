@@ -1,0 +1,13 @@
+{
+  "timestamp_unix": 1798312115.264678,
+  "states": [],
+  "cpu_percent": [
+    50.000248415555546
+  ],
+  "alerts": {
+    "status": "success",
+    "data": {
+      "alerts": []
+    }
+  }
+}

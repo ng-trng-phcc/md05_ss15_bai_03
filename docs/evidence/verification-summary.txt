@@ -1,0 +1,10 @@
+Original and corrected rule syntax: PASS (actual promtool)
+Original false alarm at synthetic moderate CPU: PASS (runtime and virtual-time test)
+Low, moderate, exact 85 percent, transient spike, sustained high, reset, recovery, instance isolation, multicore aggregation: PASS (promtool virtual-time assertions)
+Corrected rule loaded: PASS (Prometheus rules API: duration 300s, strict >85, health ok)
+Runtime hot reload: HTTP 200; container ID and StartedAt unchanged
+Runtime normal CPU: inactive; controlled spike: pending then inactive; firing never observed
+Sustained high firing: PASS in virtual-time promtool; full-duration live firing: NOT EXECUTED
+Email notification delivery: NOT EXECUTED — outside scope
+Screenshot collection: 14 authentic PNG files, SHA-256 verified
+Overall mandatory verification: PASS
